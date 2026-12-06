@@ -6,7 +6,6 @@ const MobileNav = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Offers par click karne se Home page ke services section par jayega
   const handleOffersClick = () => {
     navigate('/');
     setTimeout(() => {
@@ -17,9 +16,9 @@ const MobileNav = () => {
   const navItems = [
     { name: 'Home', icon: Home, path: '/' },
     { name: 'Categories', icon: Grid, path: '/category/fashion' },
-    { name: 'Offers', icon: Tag, action: handleOffersClick }, // Action based
+    { name: 'Offers', icon: Tag, action: handleOffersClick }, 
     { name: 'Sell', icon: ShoppingCart, path: '/sell' },
-    { name: 'Profile', icon: User, path: '/login' },
+    { name: 'Profile', icon: User, path: '/profile' },
   ];
 
   return (
@@ -40,7 +39,7 @@ const MobileNav = () => {
           return (
             <Link key={item.name} to={item.path} className={`flex flex-col items-center justify-center w-full h-full space-y-1 transition-colors ${isActive ? 'text-cyan-400' : 'text-slate-400 hover:text-white'}`}>
               <div className={`p-1.5 rounded-xl ${isActive ? 'bg-cyan-500/10' : ''}`}>
-                <item.icon size={22} className={isActive ? 'animate-bounce' : ''} />
+                <item.icon size={22} />
               </div>
               <span className="text-[10px] font-bold">{item.name}</span>
             </Link>
