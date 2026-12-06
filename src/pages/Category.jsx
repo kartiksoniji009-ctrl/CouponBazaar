@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpDown, ShoppingCart, Star, Share2, TrendingUp, Search, Heart } from 'lucide-react';
+import { ArrowLeft, ArrowUpDown, ShoppingCart, Star, TrendingUp, Search, Heart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
-import PaymentModal from '../components/PaymentModal'; // Naya Import
+import PaymentModal from '../components/PaymentModal';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
 
@@ -19,7 +19,7 @@ const Category = () => {
   const [coupons, setCoupons] = useState([]); 
   const [filteredCoupons, setFilteredCoupons] = useState([]);
   const [loading, setLoading] = useState(true); 
-  const [selectedCoupon, setSelectedCoupon] = useState(null); // Payment Modal State
+  const [selectedCoupon, setSelectedCoupon] = useState(null); 
   
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState('default'); 
@@ -53,12 +53,12 @@ const Category = () => {
     }
     setSelectedCoupon(null);
     confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#a855f7', '#06b6d4', '#ec4899', '#f59e0b'] });
-    toast.success("Payment Successful! Coupon added to My Coupons.");
+    toast.success("Payment Successful! Coupon added.");
     navigate('/my-coupons');
   };
 
   return (
-    <div className="min-h-screen text-white pt-32 px-4 md:px-6 pb-20 relative">
+    <div className="min-h-screen text-white pt-28 md:pt-32 px-4 md:px-6 pb-20 relative">
       <div className="max-w-6xl mx-auto">
         <button onClick={() => navigate('/')} className="flex items-center gap-2 text-slate-300 hover:text-white mb-6 transition-colors bg-white/5 px-4 py-2 rounded-full w-fit">
           <ArrowLeft className="w-4 h-4" /> Back to Home
@@ -97,9 +97,17 @@ const Category = () => {
             {filteredCoupons.map((coupon, index) => {
               const isWishlisted = wishlist.find(w => w.id === coupon.id);
               return (
-              <motion.div key={coupon.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: index * 0.1 }} className="bg-slate-800/60 border border-white/10 rounded-2xl p-6 flex flex-col justify-between backdrop-blur-lg hover:border-cyan-500/50 transition-colors shadow-xl relative overflow-hidden group">
+              <motion.div 
+                key={coupon.id} 
+                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} 
+                whileTap={{ scale: 0.98 }}
+                className="bg-slate-800/60 border border-white/10 rounded-2xl p-6 flex flex-col justify-between backdrop-blur-lg hover:border-cyan-500/50 transition-colors shadow-xl relative overflow-hidden group"
+              >
                 <div className="absolute top-0 right-0 bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg flex items-center gap-1 shadow-lg z-20"><TrendingUp size={12}/> Trending</div>
-                <button onClick={() => { toggleWishlist(coupon); if(user) toast.success(isWishlisted ? "Removed" : "Added to Wishlist"); }} className={`absolute top-4 right-4 z-30 p-2 rounded-full transition-colors ${isWishlisted ? 'bg-red-500/20 text-red-500' : 'bg-white/5 text-slate-400 hover:text-red-400'}`}><Heart size={18} fill={isWishlisted ? "currentColor" : "none"} /></button>
+                
+                <button onClick={() => { toggleWishlist(coupon); if(user) toast.success(isWishlisted ? "Removed" : "Added to Wishlist"); }} className={`absolute top-4 right-4 z-30 p-2 rounded-full transition-colors ${isWishlisted ? 'bg-red-500/20 text-red-500' : 'bg-white/5 text-slate-400 hover:text-red-400'}`}>
+                   <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
+                </button>
 
                 <div className="relative z-10 mt-4">
                   <h3 className="text-2xl font-black text-white mb-2">{coupon.brand}</h3>
@@ -111,9 +119,9 @@ const Category = () => {
                 <div className="mt-6 relative z-10 border-t border-white/10 pt-4">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-3xl font-black text-white">{coupon.price}</span>
-                    <button onClick={() => { if(!user) { toast.error("Login first!"); navigate('/login'); } else { setSelectedCoupon(coupon); } }} className="px-6 py-2 bg-gradient-to-r from-purple-600 to-cyan-600 text-white rounded-full font-bold transition-all shadow-[0_0_15px_rgba(147,51,234,0.4)]">Buy Now</button>
+                    <motion.button whileTap={{ scale: 0.9 }} onClick={() => { if(!user) { toast.error("Login first!"); navigate('/login'); } else { setSelectedCoupon(coupon); } }} className="px-6 py-2 bg-gradient-to-r from-purple-600 to-cyan-600 text-white rounded-full font-bold transition-all shadow-[0_0_15px_rgba(147,51,234,0.4)]">Buy Now</motion.button>
                   </div>
-                  <button onClick={() => { addToCart(coupon); toast.success("Added to Cart!"); }} className="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 text-cyan-400 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 text-sm uppercase tracking-wider"><ShoppingCart size={16}/> Add to Cart</button>
+                  <motion.button whileTap={{ scale: 0.95 }} onClick={() => { addToCart(coupon); toast.success("Added to Cart!"); }} className="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 text-cyan-400 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 text-sm uppercase tracking-wider"><ShoppingCart size={16}/> Add to Cart</motion.button>
                 </div>
               </motion.div>
             )})}
@@ -121,7 +129,6 @@ const Category = () => {
         )}
       </div>
 
-      {/* NAYA PAYMENT MODAL */}
       <PaymentModal 
         isOpen={!!selectedCoupon} 
         onClose={() => setSelectedCoupon(null)} 
